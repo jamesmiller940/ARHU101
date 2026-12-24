@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARHU 101 Reading Guide — Duke Kunshan University (Spring 2027)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#FAF8F4',
+            card: '#FFFFFF',
+            soft: '#F3EFE8',
+            ink: '#1F2421',
+            muted: '#5A6360',
+            slateAccent: '#3A5A6B',
+            line: '#E3DDD3',
+          },
+          fontFamily: {
+            serif: ['Lora', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FAF8F4;
+      color: #1F2421;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    details > summary {
+      list-style: none;
+    }
+    details > summary::-webkit-details-marker {
+      display: none;
+    }
+    details[open] .chevron {
+      transform: rotate(180deg);
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+  <!-- Subtle Offline Note -->
+  <div class="border-b border-line bg-soft/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2 text-xs text-muted flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+      <p>Use this guide at home before class. In WDR 1003 (Mon/Wed 12:00–2:30 PM), keep laptops and phones closed and bring your printed sourcebook. The blank dot-grid annotation page is on the <strong>RIGHT</strong> hand side, facing the printed text on the left.</p>
+      <span class="shrink-0 font-medium text-ink/70">7W1 · Prof. James Miller</span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="border-b border-line bg-paper">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6">
+      <p class="text-xs uppercase tracking-widest text-slateAccent font-medium">Duke Kunshan University · Spring 2027 (7W1)</p>
+      <h1 class="font-serif text-3xl sm:text-4xl font-semibold tracking-tight text-ink mt-1">
+        ARHU 101 Reading Guide
+      </h1>
+      <p class="text-sm text-muted mt-2 max-w-3xl leading-relaxed">
+        <strong>About the reading tiers:</strong>
+        Tier 1 passages are short original-language texts for close study in class;
+        Tier 2 passages are the full English (or bilingual) readings around them;
+        Tier 3 entries are short summaries of skipped chapters.
+        In every spread, the printed text sits on the left and the blank dot-grid annotation page sits on the <strong>RIGHT</strong> hand side.
+      </p>
+    </div>
+  </header>
+
+  <!-- Main Layout -->
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <!-- Mobile Class Selector -->
+    <div class="lg:hidden mb-6">
+      <label for="mobile-class-select" class="block text-xs font-medium uppercase tracking-wider text-muted mb-1.5">
+        Choose a class
+      </label>
+      <select
+        id="mobile-class-select"
+        class="w-full rounded-xl border border-line bg-card px-4 py-3 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-slateAccent/30"
+      ></select>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- Desktop Sidebar -->
+      <aside class="hidden lg:block lg:col-span-4 xl:col-span-3 sticky top-6">
+        <nav aria-label="Classes 1 to 14" id="desktop-sidebar" class="space-y-5 pr-2"></nav>
+      </aside>
+
+      <!-- Active Class Guide -->
+      <main id="class-content" class="lg:col-span-8 xl:col-span-9 min-w-0"></main>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t border-line mt-12 py-6">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 text-xs text-muted">
+      ARHU 101 Reading Guide · Based on the v6.1 Sourcebook · Blank dot-grid annotation page is on the RIGHT hand side · Works offline in your browser.
+    </div>
+  </footer>
+
+  <script>
+    /**
+     * Course dataset for Classes 1-12 and Classes 13-14 (Capstone).
+     * Simple, direct English for non-native speakers, with detailed annotation tasks
+     * on the printed text and facing RIGHT-hand dot-grid page, plus fuller explanations.
+     */
+    const STORAGE_KEY = 'arhu101_reading_guide_notes_v2';
+
+    const UNITS = [
+      { label: 'Unit 1 · Gilgamesh & Zhuangzi', classes: [1, 2, 3, 4] },
+      { label: 'Unit 2 · 1 & 2 Samuel', classes: [5, 6] },
+      { label: 'Unit 3 · Sappho & Catullus', classes: [7] },
+      { label: 'Unit 4 · Early Imperial China', classes: [8] },
+      { label: 'Unit 5 · Plato, Symposium', classes: [9, 10] },
+      { label: 'Unit 6 · Augustine, Confessions', classes: [11, 12] },
+      { label: 'Capstone · Class Symposium', classes: [13] },
+    ];
+
+    const CLASS_GUIDES = [
+      {
+        id: 1,
+        shortLabel: 'Class 1 · Gilgamesh I',
+        date: 'Mon, Jan 11 · 12:00–2:30 PM · WDR 1003',
+        title: 'Gilgamesh, Tablet I',
+        subtitle: 'The wild man, the dreams, and a new equal',
+        readings: [
+          { tier: 'Tier 2', text: 'Tablet I, lines 1–243 (Uruk, Enkidu created, Shamhat).' },
+          { tier: 'Tier 1', text: 'Passage 1A, Tablet I, lines 246–300 (dreams of the meteorite and the axe).' },
+        ],
+        focus: [
+          'Why the gods decide to create Enkidu after people complain about Gilgamesh.',
+          'How Gilgamesh describes the meteorite and the axe in his two dreams.',
+          'How the marriage simile ("like a wife") sits next to Gilgamesh’s closing prayer ("a friend, a counselor").',
+          'How the poem mixes royal power, family ties, and strong feelings.',
+        ],
+        annotate: [
+          'Underline "like a wife" (kīma aššati) and every verb about loving or holding gently.',
+          'Circle the word "equal" (mihru / tultamahharīšu) in both dream interpretations.',
+          'Put a box around the closing words "a friend, a counselor" (ibra mālika).',
+          'Mark the line where the manuscript witnesses split between amēlu ("man") and ibru ("friend") at BGE 288.',
+          'On the facing RIGHT-hand dot-grid page, copy the two dream objects side by side and list their actions.',
+          'On the facing RIGHT-hand dot-grid page, write one short sentence about how Ninsun changes the meaning of the dream.',
+        ],
+        alsoConsider: [
+          'A moment that surprises you or feels out of place.',
+          'Words or images that repeat across both dreams.',
+          'A shift in tone from anger or fear to tenderness (or the reverse).',
+          'A silence or question the text leaves unanswered.',
+        ],
+        hardParts: [
+          {
+            q: 'Who are Gilgamesh and the city of Uruk?',
+            a: 'Gilgamesh is a powerful king in ancient Iraq (Mesopotamia). He rules the walled city of Uruk, and his heavy demands exhaust the young men and families. The gods make Enkidu so there is a strong match who can steady the city.',
+          },
+          {
+            q: 'Why does Gilgamesh have two dreams (the meteorite and the axe)?',
+            a: 'Both dreams point ahead to Enkidu. The meteorite is a heavy stone from the sky that Gilgamesh can barely move; the axe is a sharp tool lying in the street where people gather. Repeating the pattern builds weight and prepares the reader for their meeting.',
+          },
+          {
+            q: 'What about the contested puns kiṣru / kezru and haṣṣinnu / assinnu?',
+            a: 'Scholars debate whether these dreams carry hidden wordplay tied to Ishtar’s temple staff. In Akkadian reference works, kezru / kezertu is contested and mostly linked to female roles rather than a settled "male cultic attendant." Anne Draffkorn Kilmer discusses wordplay in Tablet I, and assinnu is a gender-liminal cultic figure linked to Ishtar, so treat both puns as open questions to test against the text.',
+          },
+          {
+            q: 'Why does Shamhat sleep with Enkidu?',
+            a: 'In this story, the encounter with Shamhat marks Enkidu’s move out of the animal world. After six days and seven nights with her, the wild animals no longer run beside him, and he gains human awareness and speech.',
+          },
+        ],
+      },
+      {
+        id: 2,
+        shortLabel: 'Class 2 · Gilgamesh II',
+        date: 'Wed, Jan 13 · 12:00–2:30 PM · WDR 1003',
+        title: 'Gilgamesh, Tablet II (& III–VI Summaries)',
+        subtitle: 'Becoming human and wrestling at the door',
+        readings: [
+          { tier: 'Tier 2', text: 'Tablet II, lines 1–115 and 162–302.' },
+          { tier: 'Tier 1', text: 'Passage 1B, Old Babylonian Tablet II, lines 215–240 (wrestling match).' },
+          { tier: 'Tier 3', text: 'Summaries of Tablets III–VI (Cedar Forest, Humbaba, Ishtar, Bull of Heaven).' },
+        ],
+        focus: [
+          'How Enkidu learns human habits (bread, ale, clothing) at the shepherds’ camp.',
+          'Why Gilgamesh and Enkidu fight outside the wedding house.',
+          'How their fight ends in touch and alliance before the Cedar Forest trip.',
+          'What changes in the Tier 3 summary of Tablet VI when Gilgamesh turns down Ishtar.',
+        ],
+        annotate: [
+          'Underline bread, ale, and clothes as markers of Enkidu entering human society.',
+          'Circle the doorway of the marriage house (bīt emūti) in Passage 1B.',
+          'Mark the exact line where anger drops: "his fury subsided" (ipšiḫ uzzašu).',
+          'Put a star next to the shepherds’ comment comparing Enkidu’s build to Gilgamesh’s.',
+          'On the facing RIGHT-hand dot-grid page, write one sentence comparing the dreams (Class 1) with the wrestling match (Class 2).',
+          'On the facing RIGHT-hand dot-grid page, jot down what the Tier 3 summary leaves out about Tablet VI.',
+        ],
+        alsoConsider: [
+          'Who speaks first or sets the rules in each scene.',
+          'Repeated descriptions of bodies, strength, or crowds.',
+          'A shift in tone from violence to friendship.',
+          'Any detail that makes you ask, "Why is this here?"',
+        ],
+        hardParts: [
+          {
+            q: 'Why does Passage 1B come from an older tablet?',
+            a: 'The Standard Babylonian version of Tablet II has a large break in lines 116–161 right around the climax of the fight. The sourcebook prints the older Old Babylonian Pennsylvania passage so you can read the wrestling scene in full.',
+          },
+          {
+            q: 'What is the "marriage house" (bīt emūti)?',
+            a: 'It refers to the bride’s family house or wedding setting. Enkidu blocks the entrance and draws Gilgamesh’s force into a contest between equals instead of a one-sided display of royal power.',
+          },
+          {
+            q: 'Why does the Tier 3 summary of Tablet VI matter?',
+            a: 'Gilgamesh refuses Ishtar’s marriage proposal and brings up her ruined former lovers. That clash leads to the Bull of Heaven and sets up Enkidu’s death in Tablet VII.',
+          },
+        ],
+      },
+      {
+        id: 3,
+        shortLabel: 'Class 3 · Gilgamesh VII–X',
+        date: 'Mon, Jan 18 · 12:00–2:30 PM · WDR 1003',
+        title: 'Gilgamesh, Tablets VII, VIII, X (& IX, XI–XII)',
+        subtitle: 'Death, grief, and fear of dying',
+        readings: [
+          { tier: 'Tier 2', text: 'Tablet VII (complete), Tablet VIII lines 1–54 and 65–230, Tablet X (complete).' },
+          { tier: 'Tier 1', text: 'Passage 1C, Tablet VIII lines 57–66 (death and veiling).' },
+          { tier: 'Tier 3', text: 'Summaries of Tablet IX and Tablets XI–XII.' },
+        ],
+        focus: [
+          'How Enkidu’s illness and dream of the underworld change his view of honor.',
+          'How Gilgamesh mourns Enkidu’s body in words, clothes, and gifts.',
+          'How grief for Enkidu turns into fear of Gilgamesh’s own death in Tablet X.',
+          'What stays the same across Gilgamesh’s repeated speeches to Siduri, Ur-shanabi, and Ūta-napišti.',
+        ],
+        annotate: [
+          'Circle "like a bride" (kīma kallati) and "like a lioness" (kīma nēšti) in Passage 1C.',
+          'Underline every time Gilgamesh repeats "until a maggot fell from his nostril" in Tablet X.',
+          'Mark the places where Gilgamesh tears his hair or throws off fine clothing.',
+          'Put a box around lines in Tablet VII where Enkidu curses and then blesses Shamhat.',
+          'On the facing RIGHT-hand dot-grid page, draw a simple timeline showing Gilgamesh’s shift from grief to fear.',
+          'On the facing RIGHT-hand dot-grid page, list two gifts or objects meant to help Enkidu in death.',
+        ],
+        alsoConsider: [
+          'Moments where Gilgamesh talks to nature, objects, or strangers.',
+          'Words that repeat like a drumbeat across speeches.',
+          'A sudden silence or refusal to accept reality.',
+          'A question you would ask Gilgamesh about his grief.',
+        ],
+        hardParts: [
+          {
+            q: 'What is the "House of Dust"?',
+            a: 'It is the Mesopotamian underworld where kings, priests, and ordinary people sit in darkness, wear feather-like coverings, and eat dust and clay. There is no heroic glory waiting there.',
+          },
+          {
+            q: 'Why does Enkidu curse Shamhat and then bless her?',
+            a: 'In his fever and despair, he blames her for pulling him out of the wild. After Shamash reminds him of the food, clothing, and comradeship he gained, Enkidu reverses the curse and blesses her.',
+          },
+          {
+            q: 'What does "veiling him like a bride" do in Tablet VIII?',
+            a: 'Covering Enkidu’s face like a bride echoes the "like a wife" simile from Tablet I. It frames their bond with marriage imagery right at the moment of death.',
+          },
+        ],
+      },
+      {
+        id: 4,
+        shortLabel: 'Class 4 · Zhuangzi 6 & 18',
+        date: 'Wed, Jan 20 · 12:00–2:30 PM · WDR 1003',
+        title: 'Zhuangzi, Chapters 6 & 18',
+        subtitle: 'Change, non-attachment, and drumming on a tub',
+        readings: [
+          { tier: 'Tier 2', text: 'Zhuangzi Ch. 6 (§§1–4, §5b–§10) and Ch. 18 (§1, §§3–7) in Chinese + James Legge (1891) English.' },
+          { tier: 'Tier 1', text: 'Passage 1D (Ch. 6, §5a: Four Friends) and Passage 1E (Ch. 18, §2: 庄子曰：“不然。是其始死也，我独何能无概然！察其始而本无生，非徒无生也而本无形，非徒无形也而本无气。”).' },
+        ],
+        focus: [
+          'How the Four Friends describe companionship and bodily change.',
+          'Why Zhuangzi stops crying after his wife dies.',
+          'How Huizi’s reaction differs from Zhuangzi’s reply.',
+          'How Daoist transformation treats illness, aging, and skulls.',
+        ],
+        annotate: [
+          'Underline the sequence of change: indistinct blur → qì → form → life → death.',
+          'Circle mò nì yú xīn ("no resistance in their hearts") in Passage 1D.',
+          'Put brackets [ ] around the line where Zhuangzi admits initial grief ("我独何能无概然！").',
+          'Mark the phrase "drummed on an earthenware tub and sang" (鼓盆而歌).',
+          'On the facing RIGHT-hand dot-grid page, write one comparison between Zhuangzi and Gilgamesh on death.',
+          'On the facing RIGHT-hand dot-grid page, note one place where Legge’s 1891 English feels dated.',
+        ],
+        alsoConsider: [
+          'Where humor or laughter interrupts a serious situation.',
+          'How outsiders (like Huizi or Zigong) react to the Daoists.',
+          'Any phrase that feels defensive or carefully argued.',
+          'A tension between feeling and philosophy.',
+        ],
+        hardParts: [
+          {
+            q: 'Why does James Legge’s 1891 English sound formal or dated?',
+            a: 'It comes from a late-nineteenth-century translation. For example, "Creator" with a capital letter reflects Victorian habits; in Chinese, zàowùzhě points to the changing flow of things rather than a personal Western deity.',
+          },
+          {
+            q: 'What do qì and huà mean here?',
+            a: 'Qì is vital breath or energy; huà is transformation. In these chapters, bodies are temporary gatherings of qì that return to circulation.',
+          },
+          {
+            q: 'Why is sitting splayed-legged (jījù) notable?',
+            a: 'Standard mourning rules called for careful posture and visible sorrow. Sitting with legs spread wide while drumming on a tub breaks expected ritual behavior in front of Huizi.',
+          },
+        ],
+      },
+      {
+        id: 5,
+        shortLabel: 'Class 5 · 1 Samuel 18–20',
+        date: 'Mon, Jan 25 · 12:00–2:30 PM · WDR 1003',
+        title: '1 Samuel 18–20',
+        subtitle: 'Covenant, royal clothing, and Saul’s anger',
+        readings: [
+          { tier: 'Tier 3', text: 'Summary of 1 Samuel 1–17.' },
+          { tier: 'Tier 2', text: '1 Samuel 18:5–30, 19:1–24, 20:1–29, 20:35–40.' },
+          { tier: 'Tier 1', text: 'Passage 2A (18:1–4), Passage 2B (20:30–34), Passage 2C (20:41–42).' },
+        ],
+        focus: [
+          'What Jonathan gives up and promises to David.',
+          'How personal bond and royal succession overlap in 1 Samuel 18.',
+          'Why Saul’s anger at the New Moon meal targets both David and Jonathan’s honor.',
+          'How the arrow signal and field parting work.',
+        ],
+        annotate: [
+          'Underline every statement that Jonathan loves David.',
+          'Put a question mark (?) beside every scene where David’s inner feelings are not stated.',
+          'Circle the robe (me‘îl), sword, bow, and belt in 1 Samuel 18:4.',
+          'Mark "covenant" (bərît) in 18:3 and "shame of your mother’s nakedness" in 20:30.',
+          'On the facing RIGHT-hand dot-grid page, list two clues for a political reading and two for a personal reading.',
+          'On the facing RIGHT-hand dot-grid page, note how Saul uses spears in Chapters 18, 19, and 20.',
+        ],
+        alsoConsider: [
+          'Who takes the active verb in each scene (Jonathan, Saul, Michal, or David).',
+          'Repeated objects (spears, robes, arrows, meals).',
+          'Moments of secrecy or coded speech.',
+          'What is left unsaid between father and son.',
+        ],
+        hardParts: [
+          {
+            q: 'What does nephesh mean in Biblical Hebrew?',
+            a: 'It refers to throat, breath, life-force, or appetite—the living person as a whole. It does not mean an abstract soul separated from the body.',
+          },
+          {
+            q: 'What are bərît and ’ahăbâ?',
+            a: 'Bərît is a covenant or binding pact. ’Ahăbâ is love, which in ancient Near Eastern texts can cover both close attachment and treaty loyalty.',
+          },
+          {
+            q: 'Why does David stay quiet about his own feelings?',
+            a: 'The narrator repeatedly states Jonathan’s devotion while leaving David’s inner motives unspoken. That gap invites careful debate over loyalty, ambition, and affection.',
+          },
+        ],
+      },
+      {
+        id: 6,
+        shortLabel: 'Class 6 · 1 Sam 23 & 2 Sam',
+        date: 'Wed, Jan 27 · 12:00–2:30 PM · WDR 1003',
+        title: '1 Samuel 23 & 2 Samuel 1, 9',
+        subtitle: 'The Lament of the Bow and loyalty after death',
+        readings: [
+          { tier: 'Tier 3', text: 'Summaries of 1 Samuel 21–23:14, 24–31, and 2 Samuel 2–8.' },
+          { tier: 'Tier 2', text: '1 Samuel 23:15–18, 2 Samuel 1:1–18, 2 Samuel 9:1–13.' },
+          { tier: 'Tier 1', text: 'Passage 2D (2 Samuel 1:19–27, Lament of the Bow).' },
+        ],
+        focus: [
+          'How David praises both Saul and Jonathan in a public poem.',
+          'How the wording of 2 Samuel 1:26 keeps the emotional asymmetry from 1 Samuel 18.',
+          'Why David protects Jonathan’s son Mephibosheth in 2 Samuel 9.',
+          'How royal mourning supports political rule.',
+        ],
+        annotate: [
+          'Circle "splendor/gazelle" (ṣəbî) in 2 Samuel 1:19 and "delightful" (nā‘amtā) in 1:26.',
+          'Underline "your love to me, surpassing the love of women."',
+          'Mark the refrain "How the mighty have fallen."',
+          'Bracket David’s order to teach the song to Judah.',
+          'On the facing RIGHT-hand dot-grid page, write one note comparing David’s lament with Gilgamesh’s lament.',
+          'On the facing RIGHT-hand dot-grid page, record Mephibosheth’s position at the king’s table.',
+        ],
+        alsoConsider: [
+          'Parallel pairs in the poem (weapons, animals, cities).',
+          'How David speaks to women (daughters of Israel / Philistines) vs. men.',
+          'Tone shifts between mourning, cursing, and kingship.',
+          'An unanswered question about David’s motives.',
+        ],
+        hardParts: [
+          {
+            q: 'Why does David execute the Amalekite messenger?',
+            a: 'The messenger claims he finished off Saul. Punishing him reinforces the rule against harming the Lord’s anointed king, which helps stabilize David’s own claim to power.',
+          },
+          {
+            q: 'What is ḥesed in 2 Samuel 9?',
+            a: 'Ḥesed is steadfast covenant loyalty. Giving Saul’s land to Mephibosheth and feeding him at the royal table honors the earlier oath to Jonathan.',
+          },
+        ],
+      },
+      {
+        id: 7,
+        shortLabel: 'Class 7 · Sappho & Catullus',
+        date: 'Mon, Feb 1 · 12:00–2:30 PM · WDR 1003',
+        title: 'Sappho & Catullus',
+        subtitle: 'Body symptoms, adaptation, and Roman shame',
+        readings: [
+          { tier: 'Tier 2', text: 'Sappho Fragment 1, Longinus On the Sublime 10.1–3, Catullus Poems 5, 7, 11, 24, 81, 85.' },
+          { tier: 'Tier 1', text: 'Passage 3A (Sappho Fr. 31), Passage 3B (Catullus 51), Passage 3C (Catullus 48 & 99).' },
+        ],
+        focus: [
+          'How Sappho Fragment 31 lists physical reactions to desire.',
+          'What Catullus keeps and what he changes in Carmen 51.',
+          'How citizenship, status, and disgust shape Catullus’s Juventius poems.',
+          'How Longinus reads Sappho’s fragment as literary craft.',
+        ],
+        annotate: [
+          'Underline every body part in Sappho 31 (heart, tongue, skin, eyes, ears).',
+          'Circle the feminine participles (phōneisas, gelaisas, chlōrotera) in Passage 3A.',
+          'Put a box around the final stanza of Catullus 51 on ōtium.',
+          'Underline "cross" (crux) and "she-wolf" (lupa) in Catullus 99.',
+          'On the facing RIGHT-hand dot-grid page, list two differences between Sappho 31 and Catullus 51.',
+          'On the facing RIGHT-hand dot-grid page, note the role of the man sitting opposite the beloved.',
+        ],
+        alsoConsider: [
+          'Repeated contrasts (hot/cold, speech/silence, sweet/bitter).',
+          'How social rank or citizenship changes who can complain.',
+          'Where the poem breaks off or changes direction.',
+          'A phrase that sounds like comedy or exaggeration.',
+        ],
+        hardParts: [
+          {
+            q: 'How do Greek word endings show the speaker and beloved in Sappho 31?',
+            a: 'Aeolic Greek marks gender on participles and adjectives. Feminine forms for "speaking," "laughing," and "paler/greener than grass" anchor the poem’s voice and address.',
+          },
+          {
+            q: 'What does Roman ōtium mean?',
+            a: 'Ōtium is leisure or time away from public business (negōtium). In Carmen 51, Catullus treats his own leisure as a danger to self-control and civic life.',
+          },
+        ],
+      },
+      {
+        id: 8,
+        shortLabel: 'Class 8 · Early Imperial China',
+        date: 'Wed, Feb 3 · 12:00–2:30 PM · WDR 1003',
+        title: 'Early Imperial China',
+        subtitle: 'Han Feizi 12, Shiji 125, and Hanshu 93 (Dong Xian)',
+        readings: [
+          { tier: 'Tier 2', text: 'Han Feizi 12 (§§1–5, §6b), Shiji 125 (§2–§9), Hanshu 93 (§27a, §§27–35).' },
+          { tier: 'Tier 1', text: 'Passage 4A (Han Feizi 12 §6a), Passage 4B (Shiji 125 preface), Passage 4C (Hanshu 93 §27b, Dong Xian & cut sleeve).' },
+        ],
+        focus: [
+          'Why Mizi Xia’s same actions are praised first and blamed later.',
+          'How Sima Qian groups male court favorites alongside palace women.',
+          'How Ban Gu links Dong Xian’s affection to titles, gifts, and buildings.',
+          'Why these texts focus on court politics rather than modern identity labels.',
+        ],
+        annotate: [
+          'Underline "when beauty fades, love slackens" (sè shuāi ài chí) in Passage 4A.',
+          'Circle yǔ shàng wò qǐ ("sleeping and rising with the ruler") in Passage 4B.',
+          'Mark the "cut sleeve" (duànxiù) sentence in Passage 4C.',
+          'Put brackets [ ] around "Pepper Breeze" (Jiāofēng) and the mansion below běiquè.',
+          'On the facing RIGHT-hand dot-grid page, list two signs of favor and two signs of political risk for Dong Xian.',
+          'On the facing RIGHT-hand dot-grid page, copy the final sentence of the Zan appraisal.',
+        ],
+        alsoConsider: [
+          'Moments where the historian’s moral judgment shows through.',
+          'Repeated court phrases (such as rising and sleeping with the ruler).',
+          'How ordinary officials or family members react.',
+          'A question about loyalty vs. self-interest.',
+        ],
+        hardParts: [
+          {
+            q: 'What does nìngxìng ("flattering favorites") mean?',
+            a: 'It is a Han historical chapter title for courtiers who gain huge wealth and influence through closeness to the ruler rather than tested merit. Historians use it to examine risk in autocratic courts.',
+          },
+          {
+            q: 'Why does "Pepper Breeze" (Jiāofēng) matter?',
+            a: 'The Empress’s quarters were known as the "Pepper Chamber" (Jiāofáng). Pairing Dong Xian’s sister’s residence with that name mirrors imperial marriage inside the Dong family.',
+          },
+        ],
+      },
+      {
+        id: 9,
+        shortLabel: 'Class 9 · Symposium I',
+        date: 'Mon, Feb 15 · 12:00–2:30 PM · WDR 1003',
+        title: 'Plato, Symposium Part I',
+        subtitle: 'Competing speeches, Athenian custom, and split humans',
+        readings: [
+          { tier: 'Tier 3', text: 'Prologue (172a–178a), Eryximachus (185c–189a), Agathon (193e–199c).' },
+          { tier: 'Tier 2', text: 'Phaedrus (178a–180b), Pausanias (180c–d, 181d–184c, 185b–c), Aristophanes (189a–d, 192a–193e), Socrates/Diotima (199c–204c).' },
+          { tier: 'Tier 1', text: 'Passage 5A-1 & 5A-2 (Pausanias), Passage 5B (Aristophanes 189d–192a).' },
+        ],
+        focus: [
+          'How each speaker defines Eros to match their own values.',
+          'How Pausanias uses law and custom (nomos) to justify elite Athenian courtship.',
+          'How Aristophanes’s myth explains desire as a search for a missing half.',
+          'How Diotima begins to reframe Eros as lack rather than perfection.',
+        ],
+        annotate: [
+          'Underline "Heavenly" vs. "Common" Aphrodite in Passage 5A-1.',
+          'Circle "voluntary servitude" (ethelodouleia) and "honorable deception" in Passage 5A-2.',
+          'Mark the three original human kinds and hetairistriai in Passage 5B.',
+          'Put a box around symbolon / tmēma ("token" / "slice").',
+          'On the facing RIGHT-hand dot-grid page, draw the three original round humans and label who each seeks.',
+          'On the facing RIGHT-hand dot-grid page, write one phrase showing how Socrates’s questions change the mood.',
+        ],
+        alsoConsider: [
+          'Where a speaker tries to sound legal, noble, or funny.',
+          'Words about honor, shame, or "fitting in" with the city.',
+          'How Socrates’s questions change the mood of the room.',
+          'Any claim that feels too neat or self-serving.',
+        ],
+        hardParts: [
+          {
+            q: 'What is paiderastia?',
+            a: 'In classical Athens, it was an age-structured custom among elite men in which an older citizen (erastēs) courted a youth (erōmenos) with claims of mentorship and civic honor.',
+          },
+          {
+            q: 'What is a daimōn?',
+            a: 'In Diotima’s speech, a daimōn is an intermediate spirit between gods and mortals. It carries messages and reflects need, so calling Eros a daimōn means Eros lacks what it seeks.',
+          },
+        ],
+      },
+      {
+        id: 10,
+        shortLabel: 'Class 10 · Symposium II',
+        date: 'Wed, Feb 17 · 12:00–2:30 PM · WDR 1003',
+        title: 'Plato, Symposium Part II',
+        subtitle: 'Diotima’s Ladder and Alcibiades’s hurt',
+        readings: [
+          { tier: 'Tier 2', text: 'Diotima (204d–210a, 211d–212c), Alcibiades (212c–219b, 219d–222b).' },
+          { tier: 'Tier 1', text: 'Passage 5C (Diotima’s Ladder, 210a–211d), Passage 5D (Alcibiades under Socrates’s cloak, 219b–d).' },
+          { tier: 'Tier 3', text: 'Dawn epilogue (222c–223d).' },
+        ],
+        focus: [
+          'How Diotima’s ladder moves from one body up to Beauty itself.',
+          'Why Alcibiades feels rejected even while praising Socrates’s courage.',
+          'How the same Greek verb (kataphroneō) shifts meaning between 210b and 219c.',
+          'What the final scene at dawn implies about philosophy and drama.',
+        ],
+        annotate: [
+          'Circle "looking down upon" (kataphroneō) in 210b and again in 219c.',
+          'Underline "gold for bronze" in Socrates’s reply to Alcibiades.',
+          'Mark the coarse cloak (tribōn) and the courtroom call "men of the jury."',
+          'Put a star beside the description of Beauty itself ("neither face nor hands").',
+          'On the facing RIGHT-hand dot-grid page, draw a 5-step ladder from one body to Beauty itself.',
+          'On the facing RIGHT-hand dot-grid page, note one strength and one flaw in Alcibiades’s case.',
+        ],
+        alsoConsider: [
+          'The contrast between Socrates’s plain cloak and Alcibiades’s entrance.',
+          'Moments where Alcibiades praises Socrates while also blaming him.',
+          'How the other guests react to the courtroom joke.',
+          'A question about whether wisdom requires leaving people behind.',
+        ],
+        hardParts: [
+          {
+            q: 'What is auto to kalon ("Beauty-in-itself")?',
+            a: 'It is Beauty stripped of every changing body, face, place, or moment. Diotima sets it up as the steady goal at the top of the ascent.',
+          },
+          {
+            q: 'Why does Alcibiades call the guests "men of the jury"?',
+            a: 'Drunk and stung by Socrates’s restraint, he stages a mock trial accusing Socrates of hybris—disrespectful treatment that wounds a citizen’s standing.',
+          },
+        ],
+      },
+      {
+        id: 11,
+        shortLabel: 'Class 11 · Confessions I–IV',
+        date: 'Mon, Feb 22 · 12:00–2:30 PM · WDR 1003',
+        title: 'Augustine, Confessions Books I–IV',
+        subtitle: 'Two voices, Carthage, and the dead friend',
+        readings: [
+          { tier: 'Tier 3', text: 'Book I, Book II (V–X), Book III (V–XII), Book IV (I–III, XIII–XVI).' },
+          { tier: 'Tier 2', text: 'Book II (I–IV), Book III (I–IV), Book IV (§§7b–8, §9b–11a, §§12–19).' },
+          { tier: 'Tier 1', text: 'Passage 6A (Carthage, III.i.1), Passages 6B-1, 6B-2, 6B-3 (Death of the Unnamed Friend, IV.iv–vi).' },
+        ],
+        focus: [
+          'The double voice: young Augustine living the events vs. Bishop Augustine judging them.',
+          'Why the pear theft matters to Augustine’s picture of friendship and peer pressure.',
+          'How grief over his friend’s death feels like both love and a trap.',
+          'How Augustine separates earthly attachment from God.',
+        ],
+        annotate: [
+          'Underline "frying pan of shameful loves" and "loved to love" in Book III.',
+          'Circle "as though he would not die" (quasi non moritūrum) and "half of my soul" (dīmidium animae meae).',
+          'Mark the line where Augustine says his native town became a torture.',
+          'Put brackets [ ] around the passage describing shared books and jokes in Book IV.',
+          'On the facing RIGHT-hand dot-grid page, make two columns: Young Augustine vs. Bishop Augustine.',
+          'On the facing RIGHT-hand dot-grid page, write one sentence on whether his grief sounds like idolatry.',
+        ],
+        alsoConsider: [
+          'Where Augustine addresses God directly versus talking to the reader.',
+          'Repeated words for hunger, chains, light, or darkness.',
+          'Moments of genuine warmth that complicate his harsh judgment.',
+          'What you would ask Bishop Augustine about his grief.',
+        ],
+        hardParts: [
+          {
+            q: 'What is the difference between cupiditās and cāritās?',
+            a: 'Cupiditās is grasping desire that treats changing things as final answers. Cāritās is ordered charity that loves people and creatures in relation to God.',
+          },
+          {
+            q: 'Why does Augustine leave his dead friend unnamed?',
+            a: 'Omitting the name keeps the focus on the spiritual problem of mortal attachment and memory, rather than an individual portrait.',
+          },
+        ],
+      },
+      {
+        id: 12,
+        shortLabel: 'Class 12 · Confessions V–XIII',
+        date: 'Wed, Feb 24 · 12:00–2:30 PM · WDR 1003',
+        title: 'Augustine, Confessions Books V–XIII',
+        subtitle: 'Leaving his partner, divided will, and the garden',
+        readings: [
+          { tier: 'Tier 2', text: 'Book VI (vii–xvi: friends, concubine dismissed) and Book VIII (v–xii: garden conversion).' },
+          { tier: 'Tier 3', text: 'Summaries of Books V, VII, and IX–XIII.' },
+          { tier: 'Tier 1', text: 'Passages 6C (concubine dismissal, VI.xv.25) and 6D-1/2/3 (divided will, Lady Continence, "Pick up and read").' },
+        ],
+        focus: [
+          'How Augustine describes ending his long relationship with his unnamed partner.',
+          'Why his will feels divided inside the Milan garden in Book VIII.',
+          'How Lady Continence is pictured compared to his old habits.',
+          'How Tolle, lege ("Pick up, read") ends his hesitation.',
+        ],
+        annotate: [
+          'Circle passive verbs in VI.xv.25 ("torn away from my side" / āvulsa ā latere meō).',
+          'Underline "unable even to imitate a woman" (nec fēminae imitātor).',
+          'Mark the tug of "ancient mistresses" (antīquae amīcae meae) in Book VIII.',
+          'Put a box around complectendum ("to embrace") in Lady Continence’s appeal.',
+          'On the facing RIGHT-hand dot-grid page, list two clues showing Augustine’s agency and two showing restraint.',
+          'On the facing RIGHT-hand dot-grid page, write one question for the Symposium roundtable.',
+        ],
+        alsoConsider: [
+          'Who gets a voice in the story and who stays silent.',
+          'Physical gestures (tears, pulling hair, grabbing a book).',
+          'The moment the inner argument finally stops.',
+          'Any tension between friendship and renunciation.',
+        ],
+        hardParts: [
+          {
+            q: 'Why does he say "she was torn from my side"?',
+            a: 'The phrasing echoes Genesis and captures real pain, yet the passive participle hides the social power and choice behind sending her away.',
+          },
+          {
+            q: 'Who is "Lady Continence"?',
+            a: 'She is a personification of self-control in Augustine’s inner struggle. Her welcoming hands show that Augustine frames celibacy through desire and appeal, not mere coldness.',
+          },
+        ],
+      },
+      {
+        id: 13,
+        shortLabel: 'Classes 13–14 · Symposium',
+        date: 'Mon, Mar 1 & Wed, Mar 3 · 12:00–2:30 PM · WDR 1003',
+        title: 'Classes 13–14: Capstone Class Symposium',
+        subtitle: 'No new readings — final roundtables & essay',
+        isCapstone: true,
+        message: 'No new readings. Bring your printed sourcebook and use the blank dot-grid annotation page on the RIGHT hand side of each spread to organize your 1–2 page Character Citation Document (due Mon, Mar 1, 12:00 PM). Prepare for Day 1 and Day 2 roundtables and the 40-minute offline Written Evaluation (Wed, Mar 3, 1:50–2:30 PM).',
+      },
+    ];
+
+    let activeClassId = 1;
+    let savedNotes = {};
+
+    function loadSavedNotes() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        savedNotes = raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        savedNotes = {};
+      }
+    }
+
+    function persistSavedNotes() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(savedNotes));
+      } catch (e) {
+        // Ignore storage errors in restricted contexts
+      }
+    }
+
+    function getClassNotes(classId) {
+      if (!savedNotes[classId]) {
+        savedNotes[classId] = { checks: [], personalNote: '' };
+      }
+      return savedNotes[classId];
+    }
+
+    function renderSidebar() {
+      const nav = document.getElementById('desktop-sidebar');
+      nav.innerHTML = UNITS.map((unit) => {
+        const items = unit.classes
+          .map((id) => CLASS_GUIDES.find((c) => c.id === id))
+          .filter(Boolean)
+          .map((c) => {
+            const isActive = c.id === activeClassId;
+            return `
+              <button
+                type="button"
+                data-id="${c.id}"
+                class="sidebar-btn w-full text-left px-3 py-2 rounded-lg text-sm transition ${
+                  isActive
+                    ? 'bg-slateAccent text-white font-medium'
+                    : 'text-ink/85 hover:bg-soft hover:text-ink'
+                }"
+              >
+                ${c.shortLabel}
+              </button>
+            `;
+          })
+          .join('');
+
+        return `
+          <div>
+            <h3 class="text-[11px] uppercase tracking-wider font-semibold text-muted px-3 mb-1.5">${unit.label}</h3>
+            <div class="space-y-0.5">${items}</div>
+          </div>
+        `;
+      }).join('');
+
+      nav.querySelectorAll('.sidebar-btn').forEach((btn) => {
+        btn.addEventListener('click', () => selectClass(Number(btn.dataset.id)));
+      });
+    }
+
+    function renderMobileSelect() {
+      const sel = document.getElementById('mobile-class-select');
+      sel.innerHTML = CLASS_GUIDES.map(
+        (c) => `<option value="${c.id}" ${c.id === activeClassId ? 'selected' : ''}>${c.shortLabel} (${c.date})</option>`
+      ).join('');
+      sel.onchange = (e) => selectClass(Number(e.target.value));
+    }
+
+    function renderClassContent() {
+      const c = CLASS_GUIDES.find((item) => item.id === activeClassId) || CLASS_GUIDES[0];
+      const container = document.getElementById('class-content');
+
+      if (c.isCapstone) {
+        container.innerHTML = `
+          <article class="bg-card border border-line rounded-2xl p-6 sm:p-8 space-y-4">
+            <p class="text-xs font-medium uppercase tracking-wider text-slateAccent">${c.date}</p>
+            <h2 class="font-serif text-3xl font-semibold text-ink">${c.title}</h2>
+            <p class="text-base text-ink/90 leading-relaxed max-w-2xl">${c.message}</p>
+          </article>
+        `;
+        return;
+      }
+
+      const notes = getClassNotes(c.id);
+      const tierStyle = (tier) => {
+        if (tier === 'Tier 1') return 'bg-slateAccent text-white';
+        if (tier === 'Tier 2') return 'bg-soft text-ink border border-line';
+        return 'bg-transparent text-muted border border-line';
+      };
+
+      const prevBtn = c.id > 1
+        ? `<button type="button" data-nav="${c.id - 1}" class="nav-step text-sm text-slateAccent hover:underline">← Previous class</button>`
+        : `<span></span>`;
+      const nextBtn = c.id < 13
+        ? `<button type="button" data-nav="${c.id + 1}" class="nav-step text-sm text-slateAccent hover:underline">Next class →</button>`
+        : `<span></span>`;
+
+      container.innerHTML = `
+        <article class="space-y-6">
+          <!-- Title Header -->
+          <div class="bg-card border border-line rounded-2xl p-6 sm:p-8">
+            <p class="text-xs font-medium uppercase tracking-wider text-slateAccent">${c.date}</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-ink mt-1">${c.title}</h2>
+            <p class="text-muted text-sm sm:text-base mt-1.5">${c.subtitle}</p>
+          </div>
+
+          <!-- 1. Readings for This Class -->
+          <section class="bg-card border border-line rounded-2xl p-6 sm:p-7 space-y-3.5">
+            <h3 class="font-serif text-xl font-semibold text-ink">1. Readings for This Class</h3>
+            <ul class="space-y-2.5">
+              ${c.readings.map((r) => `
+                <li class="flex flex-col sm:flex-row sm:items-center gap-2 text-sm sm:text-base leading-relaxed">
+                  <span class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-full text-xs font-medium shrink-0 w-fit ${tierStyle(r.tier)}">
+                    ${r.tier}
+                  </span>
+                  <span class="text-ink/90">${r.text}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </section>
+
+          <!-- 2. What to Focus On -->
+          <section class="bg-card border border-line rounded-2xl p-6 sm:p-7 space-y-3.5">
+            <h3 class="font-serif text-xl font-semibold text-ink">2. What to Focus On</h3>
+            <ul class="list-disc list-inside space-y-2 text-sm sm:text-base text-ink/90 leading-relaxed">
+              ${c.focus.map((item) => `<li>${item}</li>`).join('')}
+            </ul>
+          </section>
+
+          <!-- 3. What to Annotate in Your Sourcebook -->
+          <section class="bg-soft/70 border border-line rounded-2xl p-6 sm:p-7 space-y-5">
+            <div class="space-y-1.5">
+              <h3 class="font-serif text-xl font-semibold text-ink">3. What to Annotate in Your Sourcebook</h3>
+              <p class="text-xs text-muted">Mark the printed text with a pen or pencil, and use the blank dot-grid annotation page on the <strong>RIGHT</strong> hand side facing the text.</p>
+              <ul class="space-y-2.5 text-sm sm:text-base text-ink/90 leading-relaxed pt-1">
+                ${c.annotate.map((task) => `
+                  <li class="flex items-start gap-2.5">
+                    <span class="mt-2 w-1.5 h-1.5 rounded-full bg-slateAccent shrink-0"></span>
+                    <span>${task}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+
+            <!-- Dedicated 'Also Consider Annotating' Prompt/Checklist -->
+            <div class="border-t border-line pt-4 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="text-xs font-semibold uppercase tracking-wider text-slateAccent">
+                  Also Consider Annotating (Your Own Eye)
+                </h4>
+                <span class="text-[11px] text-muted">Saved locally on this device</span>
+              </div>
+              <p class="text-xs sm:text-sm text-muted leading-relaxed">
+                Alongside the tasks above, decide what else deserves a mark in your book and on the <strong>RIGHT</strong>-hand dot-grid page:
+              </p>
+              <ul class="space-y-2">
+                ${c.alsoConsider.map((prompt, idx) => {
+                  const checked = notes.checks.includes(idx);
+                  return `
+                    <li>
+                      <label class="flex items-start gap-2.5 text-sm text-ink/90 cursor-pointer select-none">
+                        <input
+                          type="checkbox"
+                          data-idx="${idx}"
+                          class="consider-chk mt-1 h-4 w-4 rounded border-line text-slateAccent focus:ring-slateAccent/30"
+                          ${checked ? 'checked' : ''}
+                        />
+                        <span>${prompt}</span>
+                      </label>
+                    </li>
+                  `;
+                }).join('')}
+              </ul>
+
+              <div class="pt-1">
+                <label for="personal-note-input" class="block text-xs font-medium text-muted mb-1">
+                  Optional reminder of what you plan to write on the RIGHT-hand dot-grid annotation page
+                </label>
+                <input
+                  id="personal-note-input"
+                  type="text"
+                  maxlength="220"
+                  placeholder="Example: copy key terms onto the right-hand dot-grid page, or write my own question..."
+                  class="w-full rounded-xl border border-line bg-card px-3.5 py-2 text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-slateAccent/30"
+                />
+              </div>
+            </div>
+          </section>
+
+          <!-- 4. Hard Parts Explained -->
+          <section class="bg-card border border-line rounded-2xl p-6 sm:p-7 space-y-3.5">
+            <h3 class="font-serif text-xl font-semibold text-ink">4. Hard Parts Explained</h3>
+            <div class="divide-y divide-line border-t border-b border-line">
+              ${c.hardParts.map((hp, i) => `
+                <details class="py-3.5 group" ${i === 0 ? 'open' : ''}>
+                  <summary class="flex items-center justify-between gap-4 cursor-pointer text-sm sm:text-base font-medium text-ink hover:text-slateAccent transition">
+                    <span>${hp.q}</span>
+                    <span class="chevron text-muted text-xs transition-transform duration-200 shrink-0">▼</span>
+                  </summary>
+                  <p class="mt-2.5 text-sm sm:text-base text-muted leading-relaxed pr-4">
+                    ${hp.a}
+                  </p>
+                </details>
+              `).join('')}
+            </div>
+          </section>
+
+          <!-- Simple Previous / Next Links -->
+          <div class="flex items-center justify-between pt-2">
+            ${prevBtn}
+            ${nextBtn}
+          </div>
+        </article>
+      `;
+
+      const noteInput = document.getElementById('personal-note-input');
+      if (noteInput) {
+        noteInput.value = notes.personalNote || '';
+        noteInput.addEventListener('input', (e) => {
+          getClassNotes(c.id).personalNote = e.target.value;
+          persistSavedNotes();
+        });
+      }
+
+      container.querySelectorAll('.consider-chk').forEach((chk) => {
+        chk.addEventListener('change', () => {
+          const idx = Number(chk.dataset.idx);
+          const current = getClassNotes(c.id);
+          if (chk.checked) {
+            if (!current.checks.includes(idx)) current.checks.push(idx);
+          } else {
+            current.checks = current.checks.filter((n) => n !== idx);
+          }
+          persistSavedNotes();
+        });
+      });
+
+      container.querySelectorAll('.nav-step').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectClass(Number(btn.dataset.nav));
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+    }
+
+    function selectClass(id) {
+      activeClassId = id;
+      renderSidebar();
+      renderMobileSelect();
+      renderClassContent();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadSavedNotes();
+      selectClass(1);
+    });
+  </script>
+</body>
+</html>
